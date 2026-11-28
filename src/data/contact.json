@@ -37,11 +37,10 @@
     {
       "id": "github",
       "label": "GitHub",
-      "value": "github.com/your-handle",
-      "href": "",
+      "value": "github.com/jayCpawar",
+      "href": "https://github.com/jayCpawar",
       "copyable": true,
-      "isPlaceholder": true,
-      "note": "Add your GitHub URL in src/data/contact.json to enable direct redirect"
+      "isPlaceholder": false
     }
   ]
 }
