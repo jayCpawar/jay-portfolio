@@ -4,10 +4,9 @@
   "location": "Mumbai, India",
   "resume": {
     "label": "Download Resume",
-    "fileUrl": "/resume/Jay_Pawar_Resume_Placeholder.txt",
-    "fileName": "Jay_Pawar_Resume_Placeholder.txt",
-    "isPlaceholder": true,
-    "note": "Text resume active — place your formatted PDF in public/resume/ and update src/data/contact.json when ready."
+    "fileUrl": "/resume/Jay_Pawar_Resume.docx",
+    "fileName": "Jay_Pawar_Resume.docx",
+    "isPlaceholder": false
   },
   "channels": [
     {
