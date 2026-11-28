@@ -1,0 +1,205 @@
+[
+  {
+    "id": "unity-game-dev",
+    "title": "Unity & Game Development",
+    "subtitle": "Real-world Unity 2D/3D, AR/VR prototypes & mobile deployment",
+    "accent": "cyan",
+    "skills": [
+      {
+        "id": "unity-2d-3d",
+        "name": "Unity 2D/3D",
+        "categoryId": "unity-game-dev",
+        "proficiency": "Core",
+        "summary": "Experience developing production Unity 2D applications and games, with hands-on exposure to 3D development and interactive prototypes.",
+        "practicalUsage": "Building and maintaining live mobile titles at KidloLand® alongside personal 3D interactive projects.",
+        "tags": ["Unity 2D", "Unity 3D", "Production"]
+      },
+      {
+        "id": "ar-vr",
+        "name": "AR / VR",
+        "categoryId": "unity-game-dev",
+        "proficiency": "Working",
+        "summary": "Hands-on experience building Unity-based 3D and AR/VR interactive prototypes.",
+        "practicalUsage": "Prototyping spatial interactions, 3D scenes, and immersive simulations in Unity.",
+        "tags": ["AR", "VR", "3D Prototypes"]
+      },
+      {
+        "id": "game-development",
+        "name": "Game Development",
+        "categoryId": "unity-game-dev",
+        "proficiency": "Core",
+        "summary": "Implementing gameplay features, UI, animations, scene management, debugging, and application functionality in Unity.",
+        "practicalUsage": "Delivering gameplay loops, responsive UI, prefabs, physics/Rigidbody mechanics, and ScriptableObjects.",
+        "tags": ["Gameplay", "UI", "Animations", "Scene Management"]
+      },
+      {
+        "id": "mobile-development",
+        "name": "Mobile Development",
+        "categoryId": "unity-game-dev",
+        "proficiency": "Core",
+        "summary": "Built and deployed Unity applications across Android, iOS, and Amazon Fire devices.",
+        "practicalUsage": "Developing, configuring, and troubleshooting production mobile builds for multiple store targets.",
+        "tags": ["Android", "iOS", "Amazon Fire"]
+      },
+      {
+        "id": "sdk-integration",
+        "name": "SDK & Services Integration",
+        "categoryId": "unity-game-dev",
+        "proficiency": "Core",
+        "summary": "Integrated analytics, monetization, and commerce SDKs into live Unity applications.",
+        "practicalUsage": "Implementing and maintaining Firebase, Google Mobile Ads, and In-App Purchases (IAP) in production.",
+        "tags": ["Firebase", "Google Mobile Ads", "IAP"]
+      },
+      {
+        "id": "physics-prefabs",
+        "name": "Prefabs, Physics & ScriptableObjects",
+        "categoryId": "unity-game-dev",
+        "proficiency": "Core",
+        "summary": "Component-first Unity authoring using Prefabs, Rigidbody physics, and data-driven ScriptableObjects.",
+        "practicalUsage": "Creating modular game entities, collision interactions, and configurable gameplay assets.",
+        "tags": ["Prefabs", "Rigidbody", "ScriptableObjects"]
+      }
+    ]
+  },
+  {
+    "id": "programming",
+    "title": "C# & Programming",
+    "subtitle": "Strong OOP foundation, scripting, debugging & asynchronous flows",
+    "accent": "blue",
+    "skills": [
+      {
+        "id": "csharp",
+        "name": "C#",
+        "categoryId": "programming",
+        "proficiency": "Core",
+        "summary": "Strong understanding of C#, Object-Oriented Programming (OOP), scripting, debugging, and reusable code development.",
+        "practicalUsage": "Primary language used daily for Unity gameplay systems, SDK wrappers, and application logic.",
+        "tags": ["C#", ".NET", "Scripting"]
+      },
+      {
+        "id": "oop",
+        "name": "Object-Oriented Programming",
+        "categoryId": "programming",
+        "proficiency": "Core",
+        "summary": "Applying encapsulation, inheritance, polymorphism, and interfaces for maintainable codebases.",
+        "practicalUsage": "Structuring modular Unity scripts and reusable feature managers.",
+        "tags": ["OOP", "Interfaces", "Polymorphism"]
+      },
+      {
+        "id": "generics-linq-collections",
+        "name": "Generics, LINQ & Collections",
+        "categoryId": "programming",
+        "proficiency": "Working",
+        "summary": "Type-safe generics, List/Dictionary/Queue data structures, and clean data transformations.",
+        "practicalUsage": "Building reusable utilities, lookup tables, and structured state management.",
+        "tags": ["Generics", "LINQ", "Collections"]
+      },
+      {
+        "id": "async-exception",
+        "name": "Async / Await & Exception Handling",
+        "categoryId": "programming",
+        "proficiency": "Working",
+        "summary": "Non-blocking asynchronous workflows and defensive error handling for runtime reliability.",
+        "practicalUsage": "Managing network/API responses, SDK callbacks, and graceful edge-case recovery.",
+        "tags": ["Async/Await", "Reliability"]
+      },
+      {
+        "id": "debugging",
+        "name": "Debugging & Optimization",
+        "categoryId": "programming",
+        "proficiency": "Core",
+        "summary": "Root-cause investigation, issue resolution, and build troubleshooting across target devices.",
+        "practicalUsage": "Diagnosing runtime bugs and optimizing game functionality for stable production releases.",
+        "tags": ["Diagnostics", "Profiling", "Stability"]
+      }
+    ]
+  },
+  {
+    "id": "software-engineering",
+    "title": "Software Engineering & Workflow",
+    "subtitle": "Clean architecture, reusable patterns & version control",
+    "accent": "purple",
+    "skills": [
+      {
+        "id": "solid-patterns",
+        "name": "SOLID Principles & Design Patterns",
+        "categoryId": "software-engineering",
+        "proficiency": "Working",
+        "summary": "Applying clean separation of concerns and practical patterns (Observer, State, Factory, Pooling).",
+        "practicalUsage": "Keeping gameplay features decoupled, extensible, and easy for team members to maintain.",
+        "tags": ["SOLID", "Design Patterns"]
+      },
+      {
+        "id": "clean-reusable-code",
+        "name": "Clean Code & Reusable Components",
+        "categoryId": "software-engineering",
+        "proficiency": "Core",
+        "summary": "Writing readable, modular components across full application development lifecycles.",
+        "practicalUsage": "Delivering maintainable scripts across feature implementation, testing, and deployment.",
+        "tags": ["Modular", "Clean Code", "SDLC"]
+      },
+      {
+        "id": "tortoisesvn",
+        "name": "TortoiseSVN",
+        "categoryId": "software-engineering",
+        "proficiency": "Core",
+        "summary": "Experience using TortoiseSVN for source control and managing production Unity workflows.",
+        "practicalUsage": "Managing commits, asset locking/merging, and release branches in team environments.",
+        "tags": ["Version Control", "SVN"]
+      },
+      {
+        "id": "git-github",
+        "name": "Git & GitHub",
+        "categoryId": "software-engineering",
+        "proficiency": "Working",
+        "summary": "Distributed version control, branching, and repository collaboration workflows.",
+        "practicalUsage": "Tracking personal Unity, full-stack, and web portfolio projects.",
+        "tags": ["Git", "GitHub"]
+      }
+    ]
+  },
+  {
+    "id": "additional-tech",
+    "title": "Additional Languages & Backend",
+    "subtitle": "Supporting API integration, SQL & Java coding experience",
+    "accent": "cyan",
+    "skills": [
+      {
+        "id": "java",
+        "name": "Java",
+        "categoryId": "additional-tech",
+        "proficiency": "Working",
+        "summary": "Core Java coding experience and OOP fundamentals (completed structured training at JSpiders, Thane).",
+        "practicalUsage": "Strong secondary object-oriented language alongside primary C# / Unity development.",
+        "tags": ["Java", "OOP", "Coding"]
+      },
+      {
+        "id": "rest-postman",
+        "name": "REST APIs & Postman",
+        "categoryId": "additional-tech",
+        "proficiency": "Working",
+        "summary": "Integrating HTTP JSON APIs into applications and validating endpoints with Postman.",
+        "practicalUsage": "Testing request/response payloads and connecting client apps to backend services.",
+        "tags": ["REST API", "Postman", "JSON"]
+      },
+      {
+        "id": "spring-boot",
+        "name": "Spring Boot",
+        "categoryId": "additional-tech",
+        "proficiency": "Familiar",
+        "summary": "Familiarity with layered Java REST service structure.",
+        "practicalUsage": "Understanding backend API endpoints for connected client applications.",
+        "tags": ["Spring Boot", "REST"]
+      },
+      {
+        "id": "sql-databases",
+        "name": "MySQL / PostgreSQL",
+        "categoryId": "additional-tech",
+        "proficiency": "Familiar",
+        "summary": "Relational database schema design, SQL queries, and persistent data management.",
+        "practicalUsage": "Structuring relational tables and querying application data.",
+        "tags": ["MySQL", "PostgreSQL", "SQL"]
+      }
+    ]
+  }
+]

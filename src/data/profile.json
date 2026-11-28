@@ -1,0 +1,66 @@
+{
+  "name": "Jay Pawar",
+  "role": "Unity Developer / C# Developer",
+  "headline": "Unity Developer | C# Programmer",
+  "location": "Mumbai, India",
+  "experienceSummary": "1.5+ Years Professional Experience",
+  "education": [
+    {
+      "id": "bsc-it",
+      "degree": "B.Sc. in Information Technology",
+      "institution": "Mumbai University",
+      "score": "9.1 CGPI",
+      "year": "2024"
+    },
+    {
+      "id": "hsc-cbse",
+      "degree": "HSC (CBSE)",
+      "institution": "CBSE Board",
+      "score": "76.4%"
+    },
+    {
+      "id": "ssc-pune",
+      "degree": "SSC (Maharashtra State Board)",
+      "institution": "Maharashtra State Board Division, Pune",
+      "score": "85%"
+    }
+  ],
+  "certifications": [
+    {
+      "id": "jspiders-java",
+      "title": "Java Language & Full Stack Course",
+      "provider": "JSpiders, Thane",
+      "status": "Completed"
+    }
+  ],
+  "coCurricular": [
+    {
+      "id": "ncc-naval",
+      "role": "Senior Cadet, Naval Wing",
+      "organization": "National Cadet Corps (NCC)",
+      "highlights": [
+        "Led a team of 49 cadets in the Naval Wing, ensuring adherence to NCC standards and protocols.",
+        "Planned and executed college and community service activities, developing leadership, teamwork, and organizational skills."
+      ]
+    }
+  ],
+  "introduction": "Unity Developer with 1.5+ years of professional experience in Unity 3D and C#, with a strong foundation in OOP and software development. Experienced in building and maintaining real-world Unity applications, implementing features, debugging, and writing reusable code. Passionate about 3D development, AR/VR, interactive simulations, and immersive experiences.",
+  "technicalInterests": [
+    "Unity 3D development & interactive simulations",
+    "AR / VR prototypes & immersive experiences",
+    "Cross-platform mobile builds (Android, iOS, Amazon Fire)",
+    "Reusable C# architecture & third-party SDK integrations"
+  ],
+  "careerGoals": [
+    "Contribute as a Unity, C#, or AR/VR Developer building immersive interactive products",
+    "Deepen expertise in 3D rendering, spatial interaction, and performance optimization",
+    "Collaborate with engineering teams to ship polished, scalable real-time experiences"
+  ],
+  "strengths": [
+    "Problem solving",
+    "Adaptability",
+    "Self-learning",
+    "Teamwork",
+    "Leadership"
+  ]
+}

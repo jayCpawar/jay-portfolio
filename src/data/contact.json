@@ -1,0 +1,47 @@
+{
+  "availabilityStatus": "OPEN TO UNITY & C# ROLES",
+  "availabilityNote": "Software Engineer with 1.5+ years of Unity & C# production experience. Seeking opportunities in Unity 2D/3D, AR/VR, and interactive applications.",
+  "location": "Mumbai, India",
+  "resume": {
+    "label": "Download Resume",
+    "fileUrl": "/resume/Jay_Pawar_Resume_Placeholder.txt",
+    "fileName": "Jay_Pawar_Resume_Placeholder.txt",
+    "isPlaceholder": true,
+    "note": "Text resume active — place your formatted PDF in public/resume/ and update src/data/contact.json when ready."
+  },
+  "channels": [
+    {
+      "id": "email",
+      "label": "Email",
+      "value": "jay.pawar180803@gmail.com",
+      "href": "mailto:jay.pawar180803@gmail.com",
+      "copyable": true,
+      "isPlaceholder": false
+    },
+    {
+      "id": "phone",
+      "label": "Phone",
+      "value": "+91 8080480805 / +91 9324123477",
+      "href": "tel:+918080480805",
+      "copyable": true,
+      "isPlaceholder": false
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "value": "linkedin.com/in/jay-pawar-084030275",
+      "href": "https://www.linkedin.com/in/jay-pawar-084030275",
+      "copyable": true,
+      "isPlaceholder": false
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "value": "github.com/your-handle",
+      "href": "",
+      "copyable": true,
+      "isPlaceholder": true,
+      "note": "Add your GitHub URL in src/data/contact.json to enable direct redirect"
+    }
+  ]
+}

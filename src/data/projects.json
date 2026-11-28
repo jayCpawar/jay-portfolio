@@ -1,0 +1,40 @@
+[
+  {
+    "id": "match-or-clash-ball-run",
+    "title": "Match or Clash: Ball Run",
+    "category": "Game Development",
+    "engine": "Unity",
+    "description": "A fast-paced 3D space reflex runner built in Unity URP where you sprint, jump, and double-jump across neon Cyan, Pink, Moving, Crumbling, and Black Void platforms—switching ball color mid-air to match each landing surface or trigger an instant crash.",
+    "thumbnail": "/projects/match-or-clash-ball-run/cover.svg",
+    "thumbnailIsPlaceholder": true,
+    "technologies": ["Unity 6", "C#", "URP", "WebGL", "ScriptableObjects"],
+    "features": [
+      "Mid-air Cyan & Pink color switching (Spacebar on desktop, Color Switch button on mobile) with combo multiplier",
+      "Variable-height jump, double jump, coyote time, jump input buffering, and anti-edge-stuck ledge step-up",
+      "Single-scene ScriptableObject architecture powering 6 curated Cosmic Sectors plus an infinite Endless Rush mode",
+      "Power-ups (Shield, Coin Magnet, Chrono Slow-Mo, 2x Score, Hyper Dash) and enemies (Patrol Drones, Laser Gates, Spinning Blades)",
+      "Checkpoints and Diamond Revive system to resume from your crash spot or last checkpoint",
+      "Unlockable Ball Skins & Trail Effects shop with live 3D preview and procedural ambient space music & SFX"
+    ],
+    "contributions": [
+      "Solo Developer — architected SOLID ScriptableObject level pipelines, URP cosmic skybox shaders, responsive desktop/mobile controls, WebGL export, and UI systems"
+    ],
+    "challenges": [
+      "Preventing cube platform edge-snagging and false color-mismatch crashes during rapid jump-and-switch inputs"
+    ],
+    "solutions": [
+      "Applied zero-friction PhysicsMaterials, top-normal landing validation, ledge step-up forgiveness, and prioritized jump sampling before color toggles"
+    ],
+    "futureImprovements": [
+      "Online global leaderboards for Endless Cosmic Rush",
+      "Daily challenge seed sectors and seasonal skin themes"
+    ],
+    "gallery": [],
+    "demoUrl": "/projects/match-or-clash-ball-run/webgl/index.html",
+    "githubUrl": "",
+    "status": "Completed",
+    "featured": true,
+    "visible": true,
+    "sortOrder": 1
+  }
+]

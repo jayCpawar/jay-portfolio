@@ -1,0 +1,43 @@
+{
+  "brandTitle": "JAY PAWAR",
+  "brandSubtitle": "UNITY & C# PORTFOLIO",
+  "tourOrder": ["home", "about", "skills", "projects", "experience", "contact"],
+  "destinations": {
+    "home": {
+      "label": "Digital Core",
+      "navLabel": "Home",
+      "sectorCode": "00 // EXPLORE",
+      "tagline": "Central orbital anchor of Jay Pawar's portfolio"
+    },
+    "about": {
+      "label": "About Planet",
+      "navLabel": "About",
+      "sectorCode": "01 // PROFILE",
+      "tagline": "Unity & C# developer profile, education, and NCC leadership"
+    },
+    "skills": {
+      "label": "Technology Core",
+      "navLabel": "Skills",
+      "sectorCode": "02 // SKILLS",
+      "tagline": "Unity 2D/3D, C#, AR/VR, Mobile, SDKs, and software engineering"
+    },
+    "projects": {
+      "label": "Project Station",
+      "navLabel": "Projects",
+      "sectorCode": "03 // PROJECTS",
+      "tagline": "Interactive games, Unity builds, and 3D prototypes"
+    },
+    "experience": {
+      "label": "Career Timeline",
+      "navLabel": "Experience",
+      "sectorCode": "04 // JOURNEY",
+      "tagline": "Professional experience at KidloLand®, education, and NCC leadership"
+    },
+    "contact": {
+      "label": "Communication Hub",
+      "navLabel": "Contact",
+      "sectorCode": "05 // CONNECT",
+      "tagline": "Direct phone, email, LinkedIn, GitHub, and resume download"
+    }
+  }
+}

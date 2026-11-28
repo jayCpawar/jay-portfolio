@@ -1,0 +1,59 @@
+[
+  {
+    "id": "kidloland-swe",
+    "period": "Jan 2025 – Present",
+    "title": "Software Engineer",
+    "organization": "KidloLand® (formerly IDZ Digital Private Limited)",
+    "location": "Mumbai, India",
+    "type": "Experience",
+    "isPlaceholder": false,
+    "summary": "Developing and maintaining production Unity 2D mobile applications and games using C#, while also building practical 3D and AR/VR prototypes.",
+    "highlights": [
+      "Develop and maintain Unity-based 2D mobile applications and games using C#, applying Object-Oriented Programming and reusable development practices.",
+      "Implement and maintain third-party SDK integrations including Firebase, Google Mobile Ads, and In-App Purchases.",
+      "Develop, configure, and troubleshoot production builds for Android, iOS, and Amazon Fire devices.",
+      "Debug application issues, optimize game functionality, and collaborate with team members to deliver stable production releases.",
+      "Work across different stages of the development lifecycle, including feature implementation, testing, debugging, build configuration, and deployment.",
+      "Explore Unity 3D, AR/VR, and interactive application development through prototypes and personal projects."
+    ],
+    "technologies": [
+      "Unity 2D/3D",
+      "C#",
+      "Firebase",
+      "Google Mobile Ads",
+      "In-App Purchases",
+      "Android / iOS / Fire OS",
+      "TortoiseSVN"
+    ]
+  },
+  {
+    "id": "bsc-it-mumbai",
+    "period": "Graduated 2024 • 9.1 CGPI",
+    "title": "B.Sc. in Information Technology",
+    "organization": "Mumbai University",
+    "location": "Mumbai, India",
+    "type": "Education",
+    "isPlaceholder": false,
+    "summary": "Completed Bachelor of Science in Information Technology with 9.1 CGPI (preceded by HSC CBSE 76.4% and SSC Maharashtra State Board, Pune 85%).",
+    "highlights": [
+      "Strong academic foundation in OOP, software engineering, and databases (9.1 CGPI)",
+      "HSC (CBSE): 76.4% | SSC (Maharashtra State Board Division, Pune): 85%"
+    ],
+    "technologies": ["OOP", "C#", "Java", "Databases"]
+  },
+  {
+    "id": "ncc-naval-wing",
+    "period": "Co-Curricular Leadership",
+    "title": "Senior Cadet — Naval Wing",
+    "organization": "National Cadet Corps (NCC)",
+    "location": "India",
+    "type": "Leadership",
+    "isPlaceholder": false,
+    "summary": "Led a team of 49 cadets in the Naval Wing while planning and executing college and community service initiatives.",
+    "highlights": [
+      "Led a team of 49 cadets in the Naval Wing, ensuring adherence to NCC standards and protocols.",
+      "Planned and executed college and community service activities, developing leadership, teamwork, and organizational skills."
+    ],
+    "technologies": ["Leadership", "Teamwork", "Operations"]
+  }
+]
