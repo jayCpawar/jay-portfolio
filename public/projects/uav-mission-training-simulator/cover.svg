@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080B12"/>
+      <stop offset="60%" stop-color="#0D1829"/>
+      <stop offset="100%" stop-color="#09111E"/>
+    </linearGradient>
+    <radialGradient id="radarGlow" cx="0.52" cy="0.46" r="0.5">
+      <stop offset="0%" stop-color="#1677C8" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#55CFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#080B12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coneGrad" x1="480" y1="225" x2="620" y2="415" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#55CFFF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#55CFFF" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#sky)"/>
+  <rect width="960" height="540" fill="url(#radarGlow)"/>
+
+  <!-- Subtle aerospace topographic & telemetry grid -->
+  <g stroke="#55CFFF" stroke-opacity="0.09" stroke-width="1">
+    <path d="M0 390 Q240 350 480 395 T960 380"/>
+    <path d="M0 430 Q260 395 500 435 T960 420"/>
+    <path d="M0 470 Q280 440 520 475 T960 465"/>
+    <line x1="160" y1="0" x2="160" y2="540" stroke-opacity="0.04"/>
+    <line x1="480" y1="0" x2="480" y2="540" stroke-opacity="0.04"/>
+    <line x1="800" y1="0" x2="800" y2="540" stroke-opacity="0.04"/>
+  </g>
+
+  <!-- Autonomous Waypoint Mission Path -->
+  <path d="M165 320 C255 215, 360 195, 480 205 C595 215, 690 245, 785 276" stroke="#55CFFF" stroke-opacity="0.55" stroke-width="2.5" stroke-dasharray="8 7"/>
+
+  <!-- Waypoint Markers -->
+  <g>
+    <circle cx="165" cy="320" r="9" fill="#0D1420" stroke="#55CFFF" stroke-width="2"/>
+    <circle cx="165" cy="320" r="3.5" fill="#55CFFF"/>
+    <text x="165" y="346" text-anchor="middle" fill="#9AAABD" font-family="monospace" font-size="11">WP-01</text>
+
+    <circle cx="785" cy="276" r="9" fill="#0D1420" stroke="#8B7CFF" stroke-width="2"/>
+    <circle cx="785" cy="276" r="3.5" fill="#8B7CFF"/>
+    <text x="785" y="302" text-anchor="middle" fill="#9AAABD" font-family="monospace" font-size="11">WP-03</text>
+  </g>
+
+  <!-- Camera-Based Target Inspection Cone & Ground Reticle -->
+  <polygon points="480,224 565,405 685,405" fill="url(#coneGrad)"/>
+  <g transform="translate(625 405)">
+    <ellipse cx="0" cy="0" rx="58" ry="18" fill="#55CFFF" fill-opacity="0.08" stroke="#55CFFF" stroke-width="1.8"/>
+    <ellipse cx="0" cy="0" rx="26" ry="8" stroke="#8B7CFF" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <line x1="-70" y1="0" x2="70" y2="0" stroke="#55CFFF" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="0" y="34" text-anchor="middle" fill="#55CFFF" font-family="monospace" font-size="11" letter-spacing="1.2">TARGET LOCK</text>
+  </g>
+
+  <!-- Stylized Quadcopter UAV Silhouette -->
+  <g transform="translate(480 205)">
+    <!-- Arms -->
+    <line x1="-68" y1="-22" x2="68" y2="22" stroke="#9AAABD" stroke-width="4" stroke-linecap="round"/>
+    <line x1="-68" y1="22" x2="68" y2="-22" stroke="#9AAABD" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Rotor Discs -->
+    <ellipse cx="-72" cy="-24" rx="28" ry="9" fill="#55CFFF" fill-opacity="0.16" stroke="#55CFFF" stroke-width="1.8"/>
+    <ellipse cx="72" cy="-24" rx="28" ry="9" fill="#55CFFF" fill-opacity="0.16" stroke="#55CFFF" stroke-width="1.8"/>
+    <ellipse cx="-72" cy="24" rx="28" ry="9" fill="#1677C8" fill-opacity="0.2" stroke="#55CFFF" stroke-width="1.5"/>
+    <ellipse cx="72" cy="24" rx="28" ry="9" fill="#1677C8" fill-opacity="0.2" stroke="#55CFFF" stroke-width="1.5"/>
+
+    <!-- Central Fuselage & Gimbal Camera -->
+    <rect x="-26" y="-12" width="52" height="24" rx="8" fill="#172438" stroke="#55CFFF" stroke-width="2.2"/>
+    <circle cx="0" cy="18" r="8" fill="#0D1420" stroke="#55CFFF" stroke-width="2"/>
+    <circle cx="0" cy="18" r="3" fill="#55CFFF"/>
+  </g>
+
+  <!-- Minimalist Flight Telemetry HUD Frame (positioned below ProjectCard badge band y=0..86) -->
+  <g font-family="monospace" font-size="11" fill="#9AAABD">
+    <rect x="718" y="96" width="214" height="54" rx="10" fill="#111B2A" fill-opacity="0.82" stroke="#8B7CFF" stroke-opacity="0.28"/>
+    <text x="734" y="118" fill="#8B7CFF">OBS AVOIDANCE: ON</text>
+    <text x="734" y="136">WEATHER: DYNAMIC</text>
+
+    <rect x="718" y="160" width="214" height="54" rx="10" fill="#111B2A" fill-opacity="0.82" stroke="#55CFFF" stroke-opacity="0.28"/>
+    <text x="734" y="182" fill="#55CFFF">MODE: AUTONOMOUS / MANUAL</text>
+    <text x="734" y="200">GPS LOCK • TELEMETRY ACTIVE</text>
+  </g>
+</svg>

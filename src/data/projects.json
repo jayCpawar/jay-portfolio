@@ -36,5 +36,33 @@
     "featured": true,
     "visible": true,
     "sortOrder": 1
+  },
+  {
+    "id": "uav-mission-training-simulator",
+    "title": "UAV Mission & Training Simulator",
+    "category": "Simulation",
+    "engine": "Unity 6",
+    "description": "A modular UAV simulation platform built in Unity 6 (URP) featuring Manual Flight, Autonomous Waypoint Missions, and Camera-Based Target Inspection—complete with realistic flight physics, obstacle avoidance, dynamic weather, and telemetry logging.",
+    "thumbnail": "/projects/uav-mission-training-simulator/cover.svg",
+    "thumbnailIsPlaceholder": false,
+    "technologies": ["Unity 6", "C#", "URP", "Cinemachine", "Input System"],
+    "features": [
+      "Three operational flight modes: Manual Flight, Autonomous Waypoint Missions, and Camera-Based Target Inspection",
+      "Realistic flight physics paired with multi-device Input System handling",
+      "Obstacle avoidance, GPS simulation, and battery failsafe systems",
+      "Dynamic weather effects and multi-angle Cinemachine camera systems",
+      "Real-time flight & mission telemetry logging"
+    ],
+    "contributions": [],
+    "challenges": [],
+    "solutions": [],
+    "futureImprovements": [],
+    "gallery": [],
+    "demoUrl": "/projects/uav-mission-training-simulator/webgl/index.html",
+    "githubUrl": "",
+    "status": "Completed",
+    "featured": true,
+    "visible": true,
+    "sortOrder": 2
   }
 ]

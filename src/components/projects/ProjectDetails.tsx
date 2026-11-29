@@ -242,6 +242,7 @@ export function ProjectDetails({ project, onBack }: ProjectDetailsProps) {
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => setPlayingInline(false)}
                 className="inline-flex items-center gap-2 rounded-xl border border-[#55CFFF]/40 bg-[#172438] px-4 py-2 font-display text-xs font-semibold text-[#F1F5FA] uppercase transition-colors hover:border-[#55CFFF]"
               >
                 <span>Play Fullscreen Tab</span>
