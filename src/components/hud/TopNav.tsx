@@ -28,15 +28,19 @@ export function TopNav() {
         paddingRight: 'max(0.75rem, env(safe-area-inset-right))',
       }}
     >
-      {/* Brand / Home Anchor */}
+      {/* Brand / Home Anchor — matches right Resume button height for crisp corner alignment */}
       <button
         type="button"
         onClick={goHome}
-        className="hud-pill pointer-events-auto flex shrink-0 items-center gap-2 rounded-xl px-2.5 py-1.5 text-left transition-colors hover:border-[#55CFFF]/45 cursor-pointer sm:gap-2.5 sm:px-3.5 sm:py-2"
+        className={`hud-pill pointer-events-auto flex shrink-0 items-center gap-2 rounded-xl text-left transition-colors hover:border-[#55CFFF]/45 cursor-pointer sm:gap-2.5 sm:px-3.5 ${
+          capabilities.isShortLandscape
+            ? 'min-h-[34px] px-2.5 py-1.5'
+            : 'min-h-[42px] px-3 py-1.5 sm:min-h-[44px]'
+        }`}
         aria-label="Return to Digital Core Home"
       >
-        <Orbit className="h-4 w-4 text-[#55CFFF]" />
-        <div className="flex flex-col leading-none">
+        <Orbit className="h-4 w-4 shrink-0 text-[#55CFFF]" />
+        <div className="flex flex-col justify-center gap-0.5 leading-none">
           <span className="font-display text-xs font-bold tracking-wider text-[#F1F5FA] sm:text-sm">
             {BRAND_INFO.title}
           </span>
@@ -99,10 +103,10 @@ export function TopNav() {
         <a
           href={contact.resume.fileUrl}
           download={contact.resume.fileName}
-          className={`cta-explore inline-flex items-center gap-2 rounded-xl font-display font-bold tracking-wide text-[#F1F5FA] uppercase transition-all hover:brightness-110 active:scale-95 ${
+          className={`cta-explore inline-flex items-center justify-center gap-2 rounded-xl font-display font-bold tracking-wide text-[#F1F5FA] uppercase transition-all hover:brightness-110 active:scale-95 ${
             capabilities.isShortLandscape
-              ? 'px-3.5 py-1.5 text-xs'
-              : 'px-4 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm'
+              ? 'min-h-[34px] px-3.5 py-1.5 text-xs'
+              : 'min-h-[42px] px-4 py-2 text-xs sm:min-h-[44px] sm:px-5 sm:py-2 sm:text-sm'
           }`}
           aria-label="Download Resume"
         >

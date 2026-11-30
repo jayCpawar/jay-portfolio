@@ -129,7 +129,8 @@ export function HoloPanel({ children }: HoloPanelProps) {
                     <button
                       type="button"
                       onClick={goHome}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#55CFFF]/20 bg-[#172438]/75 px-2.5 py-1.5 font-mono-hud text-[11px] text-[#9AAABD] transition-colors hover:border-[#55CFFF]/50 hover:text-[#F1F5FA] cursor-pointer"
+                      aria-label="Return to Explore Home"
+                      className="inline-flex h-8 w-8 items-center justify-center gap-1.5 rounded-lg border border-[#55CFFF]/25 bg-[#172438]/75 font-mono-hud text-[11px] text-[#9AAABD] transition-colors hover:border-[#55CFFF]/50 hover:text-[#F1F5FA] cursor-pointer sm:w-auto sm:px-2.5"
                       title="Return to central universe (Home)"
                     >
                       <ArrowLeft className="h-3.5 w-3.5 text-[#55CFFF]" />
@@ -140,7 +141,7 @@ export function HoloPanel({ children }: HoloPanelProps) {
                       onClick={closePanel}
                       aria-label="Close panel"
                       title="Close panel (Esc)"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#9AAABD]/20 bg-[#172438]/75 text-[#9AAABD] transition-colors hover:border-[#55CFFF]/50 hover:text-[#F1F5FA] cursor-pointer"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#9AAABD]/25 bg-[#172438]/75 text-[#9AAABD] transition-colors hover:border-[#55CFFF]/50 hover:text-[#F1F5FA] cursor-pointer"
                     >
                       <X className="h-4 w-4" />
                     </button>
