@@ -11,8 +11,8 @@ import type { DestinationId } from '../types/portfolio'
 function getHomeFraming(capabilities: DeviceCapabilities) {
   if (capabilities.isShortLandscape) {
     return {
-      camPos: new THREE.Vector3(1.5, 3.2, 18.8),
-      target: new THREE.Vector3(-2.4, 0.2, 0),
+      camPos: new THREE.Vector3(0, 3.2, 18.8),
+      target: new THREE.Vector3(0, -0.65, 0),
     }
   }
   if (capabilities.isTabletPortrait) {
@@ -28,8 +28,8 @@ function getHomeFraming(capabilities: DeviceCapabilities) {
     }
   }
   return {
-    camPos: new THREE.Vector3(...DESTINATIONS.home.cameraPosition),
-    target: new THREE.Vector3(...DESTINATIONS.home.cameraTarget),
+    camPos: new THREE.Vector3(0, 3.6, 16.2),
+    target: new THREE.Vector3(0, -0.65, 0),
   }
 }
 
@@ -66,11 +66,13 @@ interface ActiveTween {
 }
 
 export function CameraRig() {
-  const { camera, pointer } = useThree()
+  const { camera, pointer, size } = useThree()
   const controlsRef = useRef<OrbitControlsImpl>(null)
   const tweenRef = useRef<ActiveTween | null>(null)
   const userOrbitedHomeRef = useRef(false)
   const prevIntroPhaseRef = useRef<string | null>(null)
+  const viewShiftRef = useRef({ x: 0, y: 0 })
+  const lastViewAppliedRef = useRef({ x: -1, y: -1, w: 0, h: 0 })
   const {
     activeDestination,
     introPhase,
@@ -181,11 +183,15 @@ export function CameraRig() {
       camPosVec = framing.camPos
       targetVec = framing.target
     } else if (capabilities.isPortrait) {
+      // Portrait shows full-screen 3D transit followed by overlay sheet; frame planet slightly above center
       const offset = camPosVec.clone().sub(targetVec).multiplyScalar(1.26)
       camPosVec.copy(targetVec).add(offset)
       targetVec.y -= 0.55
     } else if (capabilities.isShortLandscape) {
-      const offset = camPosVec.clone().sub(targetVec).multiplyScalar(1.15)
+      const offset = camPosVec.clone().sub(targetVec).multiplyScalar(1.2)
+      camPosVec.copy(targetVec).add(offset)
+    } else {
+      const offset = camPosVec.clone().sub(targetVec).multiplyScalar(1.12)
       camPosVec.copy(targetVec).add(offset)
     }
 
@@ -235,11 +241,69 @@ export function CameraRig() {
 
   // Clamped-delta per-frame camera interpolation (immune to wall-clock hiccups & FOV sync)
   useFrame((state, rawDelta) => {
-    // 1. Keep responsive FOV synced
+    // 1. Keep responsive FOV synced & center 3D object in open 50% space pane when viewing a sector
     if (state.camera instanceof THREE.PerspectiveCamera) {
       if (state.camera.fov !== capabilities.targetFov) {
         Object.assign(state.camera, { fov: capabilities.targetFov })
         state.camera.updateProjectionMatrix()
+      }
+
+      if (size.width > 0 && size.height > 0) {
+        // Landscape 50/50 split shifts projection center to left 50% (25vw); portrait uses unshifted overlay framing
+        const targetShiftX =
+          activeDestination !== 'home' && !capabilities.isPortrait ? 0.25 : 0
+        const targetShiftY = 0
+        const shiftDt = Math.min(rawDelta, 0.05)
+        const alpha = capabilities.prefersReducedMotion
+          ? 1
+          : Math.min(1, shiftDt * 6.5)
+
+        viewShiftRef.current.x = THREE.MathUtils.lerp(
+          viewShiftRef.current.x,
+          targetShiftX,
+          alpha,
+        )
+        viewShiftRef.current.y = THREE.MathUtils.lerp(
+          viewShiftRef.current.y,
+          targetShiftY,
+          alpha,
+        )
+
+        if (Math.abs(viewShiftRef.current.x - targetShiftX) < 0.0004) {
+          viewShiftRef.current.x = targetShiftX
+        }
+        if (Math.abs(viewShiftRef.current.y - targetShiftY) < 0.0004) {
+          viewShiftRef.current.y = targetShiftY
+        }
+
+        const sx = viewShiftRef.current.x
+        const sy = viewShiftRef.current.y
+        const prev = lastViewAppliedRef.current
+        if (
+          Math.abs(sx - prev.x) > 0.0002 ||
+          Math.abs(sy - prev.y) > 0.0002 ||
+          size.width !== prev.w ||
+          size.height !== prev.h
+        ) {
+          if (Math.abs(sx) > 0.0004 || Math.abs(sy) > 0.0004) {
+            state.camera.setViewOffset(
+              size.width,
+              size.height,
+              sx * size.width,
+              sy * size.height,
+              size.width,
+              size.height,
+            )
+          } else {
+            state.camera.clearViewOffset()
+          }
+          lastViewAppliedRef.current = {
+            x: sx,
+            y: sy,
+            w: size.width,
+            h: size.height,
+          }
+        }
       }
     }
 
@@ -310,9 +374,9 @@ export function CameraRig() {
       return
     }
 
-    const base = DESTINATIONS.home.cameraPosition
-    const desiredX = base[0] + pointer.x * 0.75
-    const desiredY = base[1] + pointer.y * 0.45
+    const base = getHomeFraming(capabilities).camPos
+    const desiredX = base.x + pointer.x * 0.75
+    const desiredY = base.y + pointer.y * 0.45
     const dt = Math.min(rawDelta, 0.05)
     const nextX = THREE.MathUtils.lerp(
       state.camera.position.x,

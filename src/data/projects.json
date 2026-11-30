@@ -5,7 +5,8 @@
     "category": "Game Development",
     "engine": "Unity",
     "description": "A fast-paced 3D space reflex runner built in Unity URP where you sprint, jump, and double-jump across neon Cyan, Pink, Moving, Crumbling, and Black Void platforms—switching ball color mid-air to match each landing surface or trigger an instant crash.",
-    "thumbnail": "/projects/match-or-clash-ball-run/cover.svg",
+    "thumbnail": "/projects/match-or-clash-ball-run/preview.gif",
+    "thumbnailFallback": "/projects/match-or-clash-ball-run/cover.svg",
     "thumbnailIsPlaceholder": false,
     "technologies": ["Unity 6", "C#", "URP", "WebGL", "ScriptableObjects"],
     "features": [
@@ -43,7 +44,8 @@
     "category": "Simulation",
     "engine": "Unity 6",
     "description": "A modular UAV simulation platform built in Unity 6 (URP) featuring Manual Flight, Autonomous Waypoint Missions, and Camera-Based Target Inspection—complete with realistic flight physics, obstacle avoidance, dynamic weather, and telemetry logging.",
-    "thumbnail": "/projects/uav-mission-training-simulator/cover.svg",
+    "thumbnail": "/projects/uav-mission-training-simulator/preview.gif",
+    "thumbnailFallback": "/projects/uav-mission-training-simulator/cover.svg",
     "thumbnailIsPlaceholder": false,
     "technologies": ["Unity 6", "C#", "URP", "Cinemachine", "Input System"],
     "features": [

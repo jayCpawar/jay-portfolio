@@ -52,7 +52,7 @@ export function TopNav() {
       {showTopNavLinks && (
         <nav
           aria-label="Universe sectors"
-          className="hud-pill holo-scroll pointer-events-auto flex max-w-[60vw] items-center gap-1 overflow-x-auto rounded-full p-1 lg:max-w-none"
+          className="hud-pill holo-scroll pointer-events-auto flex max-w-[48vw] items-center gap-1 overflow-x-auto rounded-full p-1 lg:max-w-none"
         >
           {NAV_DESTINATIONS.map((dest) => {
             const isActive = activeDestination === dest.id
@@ -75,10 +75,10 @@ export function TopNav() {
         </nav>
       )}
 
-      {/* Active Sector Status & Quick Resume */}
+      {/* Active Sector Status & Highlighted Resume CTA */}
       <div className="pointer-events-auto flex shrink-0 items-center gap-2">
         {!capabilities.isShortLandscape && (
-          <div className="hud-pill flex items-center gap-2 rounded-full px-2.5 py-1.5 sm:px-3">
+          <div className="hud-pill hidden items-center gap-2 rounded-full px-2.5 py-1.5 md:flex sm:px-3">
             <span
               className="h-2 w-2 rounded-full"
               style={{
@@ -99,11 +99,15 @@ export function TopNav() {
         <a
           href={contact.resume.fileUrl}
           download={contact.resume.fileName}
-          className="hud-pill inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 font-display text-xs font-medium text-[#F1F5FA] transition-colors hover:border-[#55CFFF]/50 hover:text-[#55CFFF] sm:px-3 sm:py-2"
+          className={`cta-explore inline-flex items-center gap-2 rounded-xl font-display font-bold tracking-wide text-[#F1F5FA] uppercase transition-all hover:brightness-110 active:scale-95 ${
+            capabilities.isShortLandscape
+              ? 'px-3.5 py-1.5 text-xs'
+              : 'px-4 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm'
+          }`}
           aria-label="Download Resume"
         >
-          <Download className="h-3.5 w-3.5 text-[#55CFFF]" />
-          <span className="hidden sm:inline">Resume</span>
+          <Download className="h-4 w-4 shrink-0 text-[#F1F5FA]" />
+          <span>Resume</span>
         </a>
       </div>
     </header>

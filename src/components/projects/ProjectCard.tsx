@@ -9,7 +9,30 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, onSelect }: ProjectCardProps) {
-  const [imageError, setImageError] = useState(false)
+  // Progressive preview fallback: animated GIF -> backup SVG -> unavailable state
+  const [imageStage, setImageStage] = useState<'primary' | 'fallback' | 'none'>(
+    'primary',
+  )
+
+  const activeSrc =
+    imageStage === 'primary'
+      ? project.thumbnail || project.thumbnailFallback || ''
+      : imageStage === 'fallback'
+        ? project.thumbnailFallback || ''
+        : ''
+
+  const handleImageError = () => {
+    if (
+      imageStage === 'primary' &&
+      project.thumbnail &&
+      project.thumbnailFallback &&
+      project.thumbnailFallback !== project.thumbnail
+    ) {
+      setImageStage('fallback')
+    } else {
+      setImageStage('none')
+    }
+  }
 
   const handleSelect = () => {
     triggerHaptic('tap')
@@ -25,12 +48,12 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
         className="relative aspect-video w-full overflow-hidden bg-[#080B12] text-left cursor-pointer"
         aria-label={`Inspect ${project.title} details`}
       >
-        {!imageError && project.thumbnail ? (
+        {activeSrc ? (
           <img
-            src={project.thumbnail}
+            src={activeSrc}
             alt={`${project.title} preview`}
             loading="lazy"
-            onError={() => setImageError(true)}
+            onError={handleImageError}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
         ) : (

@@ -51,8 +51,34 @@ function DetailListSection({
 }
 
 export function ProjectDetails({ project, onBack }: ProjectDetailsProps) {
-  const [coverError, setCoverError] = useState(false)
+  // Progressive preview fallback keyed by project.id: animated GIF -> backup SVG -> missing state
+  const [coverStage, setCoverStage] = useState<{
+    id: string
+    stage: 'primary' | 'fallback' | 'none'
+  }>({ id: project.id, stage: 'primary' })
   const [playingInline, setPlayingInline] = useState(false)
+
+  const currentStage =
+    coverStage.id === project.id ? coverStage.stage : 'primary'
+  const activeCoverSrc =
+    currentStage === 'primary'
+      ? project.thumbnail || project.thumbnailFallback || ''
+      : currentStage === 'fallback'
+        ? project.thumbnailFallback || ''
+        : ''
+
+  const handleCoverError = () => {
+    if (
+      currentStage === 'primary' &&
+      project.thumbnail &&
+      project.thumbnailFallback &&
+      project.thumbnailFallback !== project.thumbnail
+    ) {
+      setCoverStage({ id: project.id, stage: 'fallback' })
+    } else {
+      setCoverStage({ id: project.id, stage: 'none' })
+    }
+  }
 
   const hasDemo = Boolean(project.demoUrl && project.demoUrl.trim() !== '')
   const hasGithub = Boolean(
@@ -72,11 +98,11 @@ export function ProjectDetails({ project, onBack }: ProjectDetailsProps) {
 
       {/* Cover Image */}
       <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-[#55CFFF]/20 bg-[#080B12]">
-        {!coverError && project.thumbnail ? (
+        {activeCoverSrc ? (
           <img
-            src={project.thumbnail}
+            src={activeCoverSrc}
             alt={`${project.title} cover`}
-            onError={() => setCoverError(true)}
+            onError={handleCoverError}
             className="h-full w-full object-cover"
           />
         ) : (

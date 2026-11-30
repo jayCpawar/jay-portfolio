@@ -18,7 +18,7 @@ export interface UniverseContextValue {
   capabilities: DeviceCapabilities
   navigateTo: (destination: DestinationId) => void
   goHome: () => void
-  goHomeFromSpaceDoubleClick: () => void
+  goHomeFromSpaceClick: () => void
   closePanel: () => void
   completeFlight: (arrivedAt: DestinationId) => void
   startIntroFlight: () => void

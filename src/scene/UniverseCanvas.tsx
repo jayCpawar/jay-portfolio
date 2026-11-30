@@ -1,5 +1,5 @@
 import { Canvas } from '@react-three/fiber'
-import { Suspense } from 'react'
+import { Suspense, useRef } from 'react'
 import { useUniverse } from '../context/useUniverse'
 import { CameraRig } from './CameraRig'
 import { OrbitalPaths } from './OrbitalPaths'
@@ -16,15 +16,15 @@ import {
 export default function UniverseCanvas() {
   const {
     activeDestination,
-    hoveredDestination,
     capabilities,
     introPlaying,
     isFlying,
     markSceneReady,
     triggerWebGLFallback,
-    goHomeFromSpaceDoubleClick,
+    goHomeFromSpaceClick,
   } = useUniverse()
 
+  const pointerDownPosRef = useRef<{ x: number; y: number } | null>(null)
   const simplified = capabilities.isMobile || capabilities.isTablet
 
   return (
@@ -41,8 +41,19 @@ export default function UniverseCanvas() {
         powerPreference: 'high-performance',
         alpha: false,
       }}
-      onPointerMissed={() => {
-        // Clicking empty deep space keeps view clean without jarring jumps
+      onPointerDown={(e) => {
+        pointerDownPosRef.current = { x: e.clientX, y: e.clientY }
+      }}
+      onPointerMissed={(e) => {
+        // Single-click (not drag-orbit) anywhere in deep space while viewing a sector returns Home
+        const down = pointerDownPosRef.current
+        pointerDownPosRef.current = null
+        const dragDistance = down
+          ? Math.hypot(e.clientX - down.x, e.clientY - down.y)
+          : 0
+        if (dragDistance <= 6 && activeDestination !== 'home' && !isFlying) {
+          goHomeFromSpaceClick()
+        }
       }}
       onCreated={({ gl, scene, camera }) => {
         // Pre-compile WebGL shaders before launching intro camera motion
@@ -56,12 +67,6 @@ export default function UniverseCanvas() {
           },
           false,
         )
-      }}
-      onDoubleClick={() => {
-        // Only double-clicking empty deep space returns Home from another sector
-        if (activeDestination !== 'home' && hoveredDestination === null) {
-          goHomeFromSpaceDoubleClick()
-        }
       }}
       aria-label="Interactive 3D space environment of Jay Pawar's portfolio"
     >

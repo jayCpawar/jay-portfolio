@@ -114,6 +114,7 @@ export interface ProjectItem {
   engine: string
   description: string
   thumbnail: string
+  thumbnailFallback?: string
   thumbnailIsPlaceholder?: boolean
   technologies: string[]
   features: string[]

@@ -89,8 +89,8 @@ export function UniverseProvider({ children }: { children: ReactNode }) {
     }
   }, [capabilities.prefersReducedMotion, hasWebGL, introPlaying, isFlying])
 
-  const goHomeFromSpaceDoubleClick = useCallback(() => {
-    if (Date.now() - lastDestinationActionAtRef.current < 550) {
+  const goHomeFromSpaceClick = useCallback(() => {
+    if (Date.now() - lastDestinationActionAtRef.current < 350) {
       return
     }
     if (activeDestRef.current === 'home') {
@@ -148,7 +148,7 @@ export function UniverseProvider({ children }: { children: ReactNode }) {
       capabilities,
       navigateTo,
       goHome,
-      goHomeFromSpaceDoubleClick,
+      goHomeFromSpaceClick,
       closePanel,
       completeFlight,
       startIntroFlight,
@@ -173,7 +173,7 @@ export function UniverseProvider({ children }: { children: ReactNode }) {
       capabilities,
       navigateTo,
       goHome,
-      goHomeFromSpaceDoubleClick,
+      goHomeFromSpaceClick,
       closePanel,
       completeFlight,
       startIntroFlight,
