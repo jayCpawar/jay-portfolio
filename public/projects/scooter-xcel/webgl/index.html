@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>SCOOTER XCEL</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div id="unity-container">
+      <canvas id="unity-canvas" tabindex="-1"></canvas>
+    </div>
+
+    <div id="boot-overlay">
+      <div class="boot-title">SCOOTER XCEL</div>
+      <div id="boot-status" class="boot-subtitle">Loading Kalyan West Loop...</div>
+      <div id="loading-bar">
+        <div id="loading-progress-fill"></div>
+      </div>
+      <button id="tap-to-play-btn" type="button">TAP TO PLAY</button>
+    </div>
+
+    <div id="portrait-overlay" aria-live="polite">
+      <div class="portrait-card">
+        <div class="portrait-icon">&#8635;</div>
+        <div class="portrait-text">Rotate your phone to Landscape to race in Kalyan</div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const canvas = document.querySelector("#unity-canvas");
+        const bootOverlay = document.querySelector("#boot-overlay");
+        const bootStatus = document.querySelector("#boot-status");
+        const loadingBar = document.querySelector("#loading-bar");
+        const progressFill = document.querySelector("#loading-progress-fill");
+        const tapToPlayBtn = document.querySelector("#tap-to-play-btn");
+
+        // Block browser right-click context menu & drag ghosts so Left/Right mouse clicks never stall input
+        canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+        document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+        canvas.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+        const hasCoarsePointer =
+          window.matchMedia &&
+          (window.matchMedia("(pointer: coarse)").matches ||
+           window.matchMedia("(hover: none)").matches);
+        const hasTouch =
+          ("ontouchstart" in window) ||
+          (navigator.maxTouchPoints && navigator.maxTouchPoints > 0);
+        const isMobileUA =
+          /Android|iPhone|iPad|iPod|Mobile|Tablet|Silk|Kindle/i.test(navigator.userAgent);
+        const isIpadDesktopMode =
+          /Macintosh/i.test(navigator.userAgent) &&
+          navigator.maxTouchPoints &&
+          navigator.maxTouchPoints > 1;
+        const isMobile =
+          isMobileUA ||
+          isIpadDesktopMode ||
+          (hasCoarsePointer && hasTouch);
+
+        const buildUrl = "Build";
+        const loaderUrl = buildUrl + "/UnityBuilds.loader.js";
+        const config = {
+          arguments: [],
+          dataUrl: buildUrl + "/UnityBuilds.data",
+          frameworkUrl: buildUrl + "/UnityBuilds.framework.js",
+          codeUrl: buildUrl + "/UnityBuilds.wasm",
+          streamingAssetsUrl: "StreamingAssets",
+          companyName: "DefaultCompany",
+          productName: "SCOOTER XCEL",
+          productVersion: "0.1.0",
+          devicePixelRatio: isMobile
+            ? Math.min(window.devicePixelRatio || 1, 1.5)
+            : Math.min(window.devicePixelRatio || 1, 2.0)
+        };
+
+        let unityApp = null;
+        let lastSentOrientation = null;
+        let audioCtx = null;
+
+        function getOrientationState() {
+          if (!isMobile && !hasCoarsePointer) {
+            return "landscape";
+          }
+          const portraitMatch = window.matchMedia && window.matchMedia("(orientation: portrait)").matches;
+          return portraitMatch || window.innerHeight > window.innerWidth ? "portrait" : "landscape";
+        }
+
+        function sendOrientationIfChanged(force) {
+          if (!unityApp) return;
+          const nextState = getOrientationState();
+          if (!force && nextState === lastSentOrientation) return;
+          lastSentOrientation = nextState;
+          try {
+            unityApp.SendMessage("WebBridge", "OnOrientationChanged", nextState);
+          } catch (_) {}
+        }
+
+        function sendDeviceTier() {
+          if (!unityApp) return;
+          try {
+            unityApp.SendMessage("WebBridge", "OnDeviceTierDetected", isMobile ? "mobile" : "desktop");
+          } catch (_) {}
+        }
+
+        function unlockWebAudio() {
+          try {
+            const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextCtor) return;
+            if (!audioCtx) {
+              audioCtx = new AudioContextCtor();
+            }
+            if (audioCtx.state === "suspended") {
+              audioCtx.resume();
+            }
+          } catch (_) {}
+        }
+
+        function requestLandscapeFullscreen() {
+          try {
+            const root = document.documentElement;
+            const reqFs =
+              root.requestFullscreen ||
+              root.webkitRequestFullscreen ||
+              root.msRequestFullscreen;
+            if (reqFs) {
+              const maybePromise = reqFs.call(root);
+              if (maybePromise && typeof maybePromise.catch === "function") {
+                maybePromise.catch(function () {});
+              }
+            }
+          } catch (_) {}
+
+          try {
+            if (screen.orientation && typeof screen.orientation.lock === "function") {
+              const lockPromise = screen.orientation.lock("landscape");
+              if (lockPromise && typeof lockPromise.catch === "function") {
+                lockPromise.catch(function () {});
+              }
+            }
+          } catch (_) {}
+        }
+
+        tapToPlayBtn.addEventListener("click", function () {
+          unlockWebAudio();
+          requestLandscapeFullscreen();
+          bootOverlay.classList.add("hidden");
+          sendDeviceTier();
+          sendOrientationIfChanged(true);
+        });
+
+        window.addEventListener("orientationchange", function () {
+          setTimeout(function () {
+            sendOrientationIfChanged(false);
+          }, 50);
+        });
+
+        window.addEventListener("resize", function () {
+          sendOrientationIfChanged(false);
+        });
+
+        if (screen.orientation && typeof screen.orientation.addEventListener === "function") {
+          screen.orientation.addEventListener("change", function () {
+            sendOrientationIfChanged(false);
+          });
+        }
+
+        const script = document.createElement("script");
+        script.src = loaderUrl;
+        script.onload = function () {
+          createUnityInstance(canvas, config, function (progress) {
+            progressFill.style.width = Math.round(progress * 100) + "%";
+          })
+            .then(function (unityInstance) {
+              unityApp = unityInstance;
+              loadingBar.style.display = "none";
+              bootStatus.textContent = "Ready to Race";
+              tapToPlayBtn.classList.add("ready");
+              sendDeviceTier();
+              sendOrientationIfChanged(true);
+            })
+            .catch(function (message) {
+              bootStatus.textContent = "Failed to load: " + message;
+            });
+        };
+        document.body.appendChild(script);
+      })();
+    </script>
+  </body>
+</html>

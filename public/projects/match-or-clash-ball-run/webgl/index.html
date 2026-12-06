@@ -1,257 +1,320 @@
 <!DOCTYPE html>
-<html lang="en-us">
+<html lang="en-us" class="dark">
   <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Unity Web Player | Match Or Clash Ball Run</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#080B12" />
+    <title>Match Or Clash Ball Run | Jay Pawar Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="TemplateData/favicon.svg" />
+    <link rel="shortcut icon" href="TemplateData/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="TemplateData/style.css" />
   </head>
-  <body>
+  <body class="space-grid-bg">
     <div id="unity-container" class="unity-desktop">
+      <header id="portfolio-topbar">
+        <div class="topbar-brand">
+          <img class="topbar-icon" src="TemplateData/favicon.svg" alt="" />
+          <div class="topbar-titles">
+            <span id="unity-build-title" class="topbar-game-title">Match Or Clash Ball Run</span>
+            <span class="topbar-subtitle">Jay Pawar · Digital Universe · v1.0.0</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a
+            class="hud-btn hud-portfolio-link"
+            href="https://jay-portfolio-hazel.vercel.app/"
+            rel="noopener"
+          >
+            &#8592; Portfolio
+          </a>
+          <button
+            id="unity-fullscreen-button"
+            class="hud-btn hud-btn-primary"
+            type="button"
+            aria-label="Enter fullscreen"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            Fullscreen
+          </button>
+        </div>
+      </header>
+
       <div id="unity-fullscreen-container">
         <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
         <div id="unity-loading-container">
-          <div id="unity-loading-bar">
-            <div id="unity-logo"></div>
-            <div id="unity-progress-bar-empty">
+          <div id="unity-loading-card">
+            <img class="loader-emblem" src="TemplateData/favicon.svg" alt="Loading" />
+            <div class="loader-title">Match Or Clash Ball Run</div>
+            <div class="loader-track">
               <div id="unity-progress-bar-full"></div>
+            </div>
+            <div class="loader-status-row">
+              <span id="unity-loading-label">Initializing WebGL...</span>
+              <span id="unity-loading-percent">0%</span>
             </div>
           </div>
         </div>
       </div>
+
       <button id="unity-landscape-btn" type="button" aria-label="Switch to native fullscreen landscape">
-        Fullscreen Landscape ↻
+        Fullscreen Landscape &#8635;
       </button>
+
       <div id="unity-warning"></div>
-      <div id="unity-footer">
-        <div id="unity-logo-title-footer"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">Match Or Clash Ball Run</div>
-      </div>
     </div>
+
     <script>
-      let canvas = document.querySelector("#unity-canvas");
-      let container = document.querySelector("#unity-container");
-      let fullscreenContainer = document.querySelector("#unity-fullscreen-container");
-      let landscapeBtn = document.querySelector("#unity-landscape-btn");
+      (function () {
+        var container = document.querySelector("#unity-container");
+        var fullscreenContainer = document.querySelector("#unity-fullscreen-container");
+        var canvas = document.querySelector("#unity-canvas");
+        var loadingContainer = document.querySelector("#unity-loading-container");
+        var progressBarFull = document.querySelector("#unity-progress-bar-full");
+        var loadingLabel = document.querySelector("#unity-loading-label");
+        var loadingPercent = document.querySelector("#unity-loading-percent");
+        var landscapeBtn = document.querySelector("#unity-landscape-btn");
+        var fullscreenBtn = document.querySelector("#unity-fullscreen-button");
 
-      function isMobileOrCompact() {
-        return (
-          /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
-          (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) ||
-          window.innerWidth <= 900
-        );
-      }
-
-      let isRotatedLandscape = false;
-
-      // Auto-rotate game 90deg into landscape whenever opened in a portrait mobile/tablet viewport
-      function syncOrientationLayout() {
-        if (!isMobileOrCompact()) {
-          isRotatedLandscape = false;
-          container.className = "unity-desktop";
-          canvas.className = "";
-          fullscreenContainer.style.width = "960px";
-          fullscreenContainer.style.height = "600px";
-          return;
+        if (window.self !== window.top) {
+          document.body.classList.add("in-iframe");
         }
 
-        const inPortrait = window.innerHeight > window.innerWidth;
-        isRotatedLandscape = inPortrait;
-        fullscreenContainer.style.width = "";
-        fullscreenContainer.style.height = "";
-        container.className = inPortrait
-          ? "unity-mobile unity-rotated-landscape"
-          : "unity-mobile";
-        canvas.className = "unity-mobile";
-
-        if (inPortrait && screen.orientation && typeof screen.orientation.lock === "function") {
-          screen.orientation.lock("landscape").catch(function() {});
+        function isMobileOrCompact() {
+          return (
+            /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+            (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) ||
+            window.innerWidth <= 900
+          );
         }
-      }
 
-      // Remap canvas bounding rect & pointer/touch coordinates when rotated 90deg clockwise in portrait
-      (function setupRotatedInputBridge() {
-        const origGetRect = canvas.getBoundingClientRect.bind(canvas);
-        canvas.getBoundingClientRect = function() {
-          if (!isRotatedLandscape) return origGetRect();
-          const w = window.innerHeight;
-          const h = window.innerWidth;
-          return {
-            left: 0,
-            top: 0,
-            x: 0,
-            y: 0,
-            width: w,
-            height: h,
-            right: w,
-            bottom: h,
-            toJSON: function() { return this; }
+        var isRotatedLandscape = false;
+
+        function syncOrientationLayout() {
+          if (!isMobileOrCompact()) {
+            isRotatedLandscape = false;
+            container.className = "unity-desktop";
+            canvas.className = "";
+            return;
+          }
+
+          var inPortrait = window.innerHeight > window.innerWidth;
+          isRotatedLandscape = inPortrait;
+          container.className = inPortrait
+            ? "unity-mobile unity-rotated-landscape"
+            : "unity-mobile";
+          canvas.className = "unity-mobile";
+
+          if (inPortrait && screen.orientation && typeof screen.orientation.lock === "function") {
+            screen.orientation.lock("landscape").catch(function () {});
+          }
+        }
+
+        // Remap canvas bounds & pointer/touch coordinates when mobile portrait is CSS-rotated 90deg clockwise
+        (function setupRotatedInputBridge() {
+          var origGetRect = canvas.getBoundingClientRect.bind(canvas);
+          canvas.getBoundingClientRect = function () {
+            if (!isRotatedLandscape) return origGetRect();
+            var w = window.innerHeight;
+            var h = window.innerWidth;
+            return {
+              left: 0,
+              top: 0,
+              x: 0,
+              y: 0,
+              width: w,
+              height: h,
+              right: w,
+              bottom: h,
+              toJSON: function () {
+                return this;
+              }
+            };
           };
+
+          var mouseXDesc = Object.getOwnPropertyDescriptor(MouseEvent.prototype, "clientX");
+          var mouseYDesc = Object.getOwnPropertyDescriptor(MouseEvent.prototype, "clientY");
+          if (mouseXDesc && mouseYDesc && mouseXDesc.get && mouseYDesc.get) {
+            var origMX = mouseXDesc.get;
+            var origMY = mouseYDesc.get;
+            Object.defineProperty(MouseEvent.prototype, "clientX", {
+              configurable: true,
+              get: function () {
+                if (!isRotatedLandscape || this.target !== canvas) return origMX.call(this);
+                return origMY.call(this);
+              }
+            });
+            Object.defineProperty(MouseEvent.prototype, "clientY", {
+              configurable: true,
+              get: function () {
+                if (!isRotatedLandscape || this.target !== canvas) return origMY.call(this);
+                return window.innerWidth - origMX.call(this);
+              }
+            });
+          }
+
+          if (typeof Touch !== "undefined") {
+            var touchCX = Object.getOwnPropertyDescriptor(Touch.prototype, "clientX");
+            var touchCY = Object.getOwnPropertyDescriptor(Touch.prototype, "clientY");
+            var touchPX = Object.getOwnPropertyDescriptor(Touch.prototype, "pageX");
+            var touchPY = Object.getOwnPropertyDescriptor(Touch.prototype, "pageY");
+
+            if (touchCX && touchCY && touchCX.get && touchCY.get) {
+              var origTCX = touchCX.get;
+              var origTCY = touchCY.get;
+              Object.defineProperty(Touch.prototype, "clientX", {
+                configurable: true,
+                get: function () {
+                  if (!isRotatedLandscape || this.target !== canvas) return origTCX.call(this);
+                  return origTCY.call(this);
+                }
+              });
+              Object.defineProperty(Touch.prototype, "clientY", {
+                configurable: true,
+                get: function () {
+                  if (!isRotatedLandscape || this.target !== canvas) return origTCY.call(this);
+                  return window.innerWidth - origTCX.call(this);
+                }
+              });
+            }
+
+            if (touchPX && touchPY && touchPX.get && touchPY.get) {
+              var origTPX = touchPX.get;
+              var origTPY = touchPY.get;
+              Object.defineProperty(Touch.prototype, "pageX", {
+                configurable: true,
+                get: function () {
+                  if (!isRotatedLandscape || this.target !== canvas) return origTPX.call(this);
+                  return origTPY.call(this);
+                }
+              });
+              Object.defineProperty(Touch.prototype, "pageY", {
+                configurable: true,
+                get: function () {
+                  if (!isRotatedLandscape || this.target !== canvas) return origTPY.call(this);
+                  return window.innerWidth - origTPX.call(this);
+                }
+              });
+            }
+          }
+        })();
+
+        async function enterNativeLandscape() {
+          try {
+            var target = document.documentElement;
+            if (!document.fullscreenElement && target.requestFullscreen) {
+              await target.requestFullscreen();
+            } else if (!document.webkitFullscreenElement && target.webkitRequestFullscreen) {
+              target.webkitRequestFullscreen();
+            }
+            if (screen.orientation && typeof screen.orientation.lock === "function") {
+              await screen.orientation.lock("landscape");
+            }
+          } catch (err) {
+            // CSS rotated landscape remains active automatically where OS orientation lock is blocked
+          }
+          syncOrientationLayout();
+        }
+
+        landscapeBtn.addEventListener("click", enterNativeLandscape);
+        window.addEventListener("resize", syncOrientationLayout, { passive: true });
+        window.addEventListener("orientationchange", syncOrientationLayout, { passive: true });
+        syncOrientationLayout();
+
+        function unityShowBanner(msg, type) {
+          var warningBanner = document.querySelector("#unity-warning");
+          function updateBannerVisibility() {
+            warningBanner.style.display = warningBanner.children.length ? "block" : "none";
+          }
+          var div = document.createElement("div");
+          div.innerHTML = msg;
+          div.style.cssText =
+            type === "error"
+              ? "background: rgba(185, 28, 28, 0.94); color: #fff; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);"
+              : "background: rgba(17, 27, 42, 0.94); color: #facc15; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(250,204,21,0.35); margin-bottom: 6px;";
+          warningBanner.appendChild(div);
+          if (type !== "error") {
+            setTimeout(function () {
+              if (div.parentNode === warningBanner) warningBanner.removeChild(div);
+              updateBannerVisibility();
+            }, 5000);
+          }
+          updateBannerVisibility();
+        }
+
+        var buildUrl = "Build";
+        var loaderUrl = buildUrl + "/webgl.loader.js";
+        var config = {
+          arguments: [],
+          dataUrl: buildUrl + "/webgl.data",
+          frameworkUrl: buildUrl + "/webgl.framework.js",
+          codeUrl: buildUrl + "/webgl.wasm",
+          streamingAssetsUrl: "StreamingAssets",
+          fullscreenElementID: "unity-fullscreen-container",
+          companyName: "DefaultCompany",
+          productName: "Match Or Clash Ball Run",
+          productVersion: "1.0.0",
+          showBanner: unityShowBanner
         };
 
-        const mouseXDesc = Object.getOwnPropertyDescriptor(MouseEvent.prototype, "clientX");
-        const mouseYDesc = Object.getOwnPropertyDescriptor(MouseEvent.prototype, "clientY");
-        if (mouseXDesc && mouseYDesc && mouseXDesc.get && mouseYDesc.get) {
-          const origMX = mouseXDesc.get;
-          const origMY = mouseYDesc.get;
-          Object.defineProperty(MouseEvent.prototype, "clientX", {
-            configurable: true,
-            get: function() {
-              if (!isRotatedLandscape || this.target !== canvas) return origMX.call(this);
-              return origMY.call(this);
-            }
-          });
-          Object.defineProperty(MouseEvent.prototype, "clientY", {
-            configurable: true,
-            get: function() {
-              if (!isRotatedLandscape || this.target !== canvas) return origMY.call(this);
-              return window.innerWidth - origMX.call(this);
-            }
-          });
-        }
 
-        if (typeof Touch !== "undefined") {
-          const touchCX = Object.getOwnPropertyDescriptor(Touch.prototype, "clientX");
-          const touchCY = Object.getOwnPropertyDescriptor(Touch.prototype, "clientY");
-          const touchPX = Object.getOwnPropertyDescriptor(Touch.prototype, "pageX");
-          const touchPY = Object.getOwnPropertyDescriptor(Touch.prototype, "pageY");
+        var script = document.createElement("script");
+        script.src = loaderUrl;
+        script.onload = function () {
+          createUnityInstance(canvas, config, function (progress) {
+            var pct = Math.round(progress * 100);
+            progressBarFull.style.width = pct + "%";
+            loadingPercent.textContent = pct + "%";
+            loadingLabel.textContent =
+              pct >= 90 ? "Starting Unity Engine..." : "Downloading Game Assets...";
+          })
+            .then(function (unityInstance) {
+              loadingContainer.style.opacity = "0";
+              setTimeout(function () {
+                loadingContainer.style.display = "none";
+              }, 240);
 
-          if (touchCX && touchCY && touchCX.get && touchCY.get) {
-            const origTCX = touchCX.get;
-            const origTCY = touchCY.get;
-            Object.defineProperty(Touch.prototype, "clientX", {
-              configurable: true,
-              get: function() {
-                if (!isRotatedLandscape || this.target !== canvas) return origTCX.call(this);
-                return origTCY.call(this);
+              if (fullscreenBtn) {
+                fullscreenBtn.onclick = function () {
+                  unityInstance.SetFullscreen(1);
+                  if (isMobileOrCompact() && screen.orientation && typeof screen.orientation.lock === "function") {
+                    screen.orientation.lock("landscape").catch(function () {});
+                  }
+                };
               }
-            });
-            Object.defineProperty(Touch.prototype, "clientY", {
-              configurable: true,
-              get: function() {
-                if (!isRotatedLandscape || this.target !== canvas) return origTCY.call(this);
-                return window.innerWidth - origTCX.call(this);
-              }
-            });
-          }
 
-          if (touchPX && touchPY && touchPX.get && touchPY.get) {
-            const origTPX = touchPX.get;
-            const origTPY = touchPY.get;
-            Object.defineProperty(Touch.prototype, "pageX", {
-              configurable: true,
-              get: function() {
-                if (!isRotatedLandscape || this.target !== canvas) return origTPX.call(this);
-                return origTPY.call(this);
+
+              if (isMobileOrCompact()) {
+                var tryLockOnFirstTouch = function () {
+                  if (isRotatedLandscape) enterNativeLandscape();
+                  canvas.removeEventListener("touchend", tryLockOnFirstTouch);
+                };
+                canvas.addEventListener("touchend", tryLockOnFirstTouch, { passive: true });
               }
+            })
+            .catch(function (message) {
+              loadingLabel.textContent = "Failed to load WebGL build";
+              unityShowBanner(message, "error");
             });
-            Object.defineProperty(Touch.prototype, "pageY", {
-              configurable: true,
-              get: function() {
-                if (!isRotatedLandscape || this.target !== canvas) return origTPY.call(this);
-                return window.innerWidth - origTPX.call(this);
-              }
-            });
-          }
-        }
+        };
+
+        document.body.appendChild(script);
       })();
-
-      async function enterNativeLandscape() {
-        try {
-          const target = document.documentElement;
-          if (!document.fullscreenElement && target.requestFullscreen) {
-            await target.requestFullscreen();
-          } else if (!document.webkitFullscreenElement && target.webkitRequestFullscreen) {
-            target.webkitRequestFullscreen();
-          }
-          if (screen.orientation && typeof screen.orientation.lock === "function") {
-            await screen.orientation.lock("landscape");
-          }
-        } catch (err) {
-          // CSS rotated landscape remains active automatically if OS lock is unsupported (e.g. iOS Safari)
-        }
-        syncOrientationLayout();
-      }
-
-      landscapeBtn.addEventListener("click", enterNativeLandscape);
-      window.addEventListener("resize", syncOrientationLayout, { passive: true });
-      window.addEventListener("orientationchange", syncOrientationLayout, { passive: true });
-      syncOrientationLayout();
-
-      function unityShowBanner(msg, type) {
-        var warningBanner = document.querySelector("#unity-warning");
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? "block" : "none";
-        }
-        var div = document.createElement("div");
-        div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == "error") div.style = "background: red; padding: 10px;";
-        else {
-          if (type == "warning") div.style = "background: yellow; padding: 10px;";
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
-        }
-        updateBannerVisibility();
-      }
-
-      var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/webgl.loader.js";
-      var config = {
-        arguments: [],
-        dataUrl: buildUrl + "/webgl.data",
-        frameworkUrl: buildUrl + "/webgl.framework.js",
-        codeUrl: buildUrl + "/webgl.wasm",
-        streamingAssetsUrl: "StreamingAssets",
-        fullscreenElementID: "unity-fullscreen-container",
-        companyName: "DefaultCompany",
-        productName: "Match Or Clash Ball Run",
-        productVersion: "1.0.0",
-        showBanner: unityShowBanner,
-      };
-
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
-        const loadingContainer = document.querySelector("#unity-loading-container");
-        const progressBarFull = document.querySelector("#unity-progress-bar-full");
-
-        createUnityInstance(canvas, config, (progress) => {
-          if (progress < 1) {
-            loadingContainer.style.display = "block";
-            progressBarFull.style.width = 100 * progress + "%";
-          } else {
-            loadingContainer.style.display = "none";
-          }
-        }).then((unityInstance) => {
-          document.querySelector("#unity-fullscreen-button").onclick = () => {
-            unityInstance.SetFullscreen(1);
-            if (isMobileOrCompact() && screen.orientation && typeof screen.orientation.lock === "function") {
-              screen.orientation.lock("landscape").catch(function() {});
-            }
-          };
-
-          // Try locking native landscape on first touch on mobile portrait
-          if (isMobileOrCompact()) {
-            const tryLockOnFirstTouch = () => {
-              if (isRotatedLandscape) {
-                enterNativeLandscape();
-              }
-              canvas.removeEventListener("touchend", tryLockOnFirstTouch);
-            };
-            canvas.addEventListener("touchend", tryLockOnFirstTouch, { passive: true });
-          }
-        }).catch((message) => {
-          alert(message);
-        });
-      };
-
-      document.body.appendChild(script);
     </script>
   </body>
 </html>

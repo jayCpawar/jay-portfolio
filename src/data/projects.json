@@ -66,5 +66,32 @@
     "featured": true,
     "visible": true,
     "sortOrder": 2
+  },
+  {
+    "id": "scooter-xcel",
+    "title": "Scooter Xcel",
+    "category": "Simulation",
+    "engine": "Unity",
+    "description": "An in-development 3D scooter simulation prototype built in Unity WebGL, featuring responsive steering, corner drift mechanics, and turbo booster acceleration designed for high-speed urban loop tracks.",
+    "thumbnail": "/projects/scooter-xcel/preview.gif",
+    "thumbnailFallback": "/projects/scooter-xcel/cover.svg",
+    "thumbnailIsPlaceholder": false,
+    "technologies": ["Unity", "C#", "WebGL"],
+    "features": [
+      "Turbo booster surge system for rapid burst acceleration",
+      "Responsive corner drift physics and momentum handling",
+      "Interactive browser WebGL build with custom boot screen and mobile landscape controls (Ongoing Development)"
+    ],
+    "contributions": [],
+    "challenges": [],
+    "solutions": [],
+    "futureImprovements": [],
+    "gallery": [],
+    "demoUrl": "/projects/scooter-xcel/webgl/index.html",
+    "githubUrl": "",
+    "status": "In Development",
+    "featured": true,
+    "visible": true,
+    "sortOrder": 3
   }
 ]

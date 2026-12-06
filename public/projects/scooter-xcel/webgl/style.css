@@ -1,0 +1,140 @@
+html,
+body,
+#unity-canvas {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  background: #0d0f14;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+#unity-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #0d0f14;
+}
+
+#unity-canvas {
+  display: block;
+}
+
+/* Full-screen boot & audio unlock overlay */
+#boot-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: radial-gradient(circle at center, #182030 0%, #0d0f14 75%);
+  color: #f4f6fb;
+  text-align: center;
+  padding: 24px;
+}
+
+#boot-overlay.hidden {
+  display: none;
+}
+
+.boot-title {
+  font-size: clamp(24px, 4vw, 42px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f5b700;
+}
+
+.boot-subtitle {
+  font-size: 14px;
+  color: #9aa6be;
+}
+
+#loading-bar {
+  width: min(320px, 72vw);
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+#loading-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0ea5e9, #f5b700);
+  transition: width 0.12s ease-out;
+}
+
+#tap-to-play-btn {
+  display: none;
+  padding: 14px 36px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f5b700, #ff7a00);
+  color: #0d0f14;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(245, 183, 0, 0.35);
+}
+
+#tap-to-play-btn.ready {
+  display: inline-block;
+}
+
+/* Portrait blocker overlay: blocks canvas pointer events on touch/coarse portrait devices */
+#portrait-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0d0f14;
+  color: #f4f6fb;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px;
+  pointer-events: all;
+}
+
+.portrait-card {
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.portrait-icon {
+  font-size: 44px;
+  line-height: 1;
+}
+
+.portrait-text {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (orientation: portrait) and (pointer: coarse),
+       (orientation: portrait) and (hover: none) {
+  #portrait-overlay {
+    display: flex;
+  }
+
+  #unity-canvas {
+    pointer-events: none;
+  }
+}
