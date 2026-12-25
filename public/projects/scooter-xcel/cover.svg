@@ -71,6 +71,6 @@
     <text x="372" y="481" text-anchor="middle" fill="#55CFFF">DRIFT: ACTIVE</text>
 
     <rect x="492" y="458" width="185" height="36" rx="10" fill="#111B2A" fill-opacity="0.9" stroke="#F5B700" stroke-opacity="0.75"/>
-    <text x="584" y="481" text-anchor="middle" fill="#F5B700">BOOST: XCEL</text>
+    <text x="584" y="481" text-anchor="middle" fill="#F5B700">BOOST: READY</text>
   </g>
 </svg>

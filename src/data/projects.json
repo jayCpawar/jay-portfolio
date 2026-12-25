@@ -69,7 +69,7 @@
   },
   {
     "id": "scooter-xcel",
-    "title": "Scooter Xcel",
+    "title": "CityDrift",
     "category": "Simulation",
     "engine": "Unity",
     "description": "An in-development 3D scooter simulation prototype built in Unity WebGL, featuring responsive steering, corner drift mechanics, and turbo booster acceleration designed for high-speed urban loop tracks.",
